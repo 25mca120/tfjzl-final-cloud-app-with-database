@@ -1,0 +1,18 @@
+<h1>Congratulations!</h1>
+
+<p>Your Score: {{ score }} / {{ total }}</p>
+
+<h3>Exam Results:</h3>
+
+<ul>
+    {% for choice in submission.choices.all %}
+    <li>
+        {{ choice.choice_text }} -
+        {% if choice.is_correct %}
+        Correct
+        {% else %}
+        Wrong
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
